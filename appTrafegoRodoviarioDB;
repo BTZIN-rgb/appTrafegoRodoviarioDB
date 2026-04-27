@@ -1,0 +1,66 @@
+-- Criação das Tabelas
+CREATE TABLE TabelaOnibus (
+    idOnibus INTEGER PRIMARY KEY AUTOINCREMENT,
+    placa TEXT NOT NULL,
+    modelo TEXT,
+    capacidade INTEGER,
+    ano INTEGER
+);
+
+CREATE TABLE TabelaMotorista (
+    idMotorista INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    cnh TEXT UNIQUE,
+    telefone TEXT,
+    dataContratacao TEXT
+);
+
+CREATE TABLE TabelaLinha (
+    idLinha INTEGER PRIMARY KEY AUTOINCREMENT,
+    numeroLinha TEXT NOT NULL,
+    itinerario TEXT,
+    tarifa REAL
+);
+
+CREATE TABLE TabelaViagem (
+    idViagem INTEGER PRIMARY KEY AUTOINCREMENT,
+    idOnibus INTEGER,
+    idMotorista INTEGER,
+    idLinha INTEGER,
+    horarioPartida TEXT,
+    passageirosTransportados INTEGER,
+    FOREIGN KEY (idOnibus) REFERENCES TabelaOnibus(idOnibus),
+    FOREIGN KEY (idMotorista) REFERENCES TabelaMotorista(idMotorista),
+    FOREIGN KEY (idLinha) REFERENCES TabelaLinha(idLinha)
+);
+-- Dados: Onibus
+INSERT INTO TabelaOnibus (placa, modelo, capacidade, ano) VALUES 
+('HMG-1020', 'Mercedes-Benz OF-1721', 45, 2022), ('GWI-5540', 'Marcopolo Torino', 42, 2021),
+('OPX-9988', 'Caio Apache Vip', 48, 2023), ('PUM-1234', 'Volvo B270F', 50, 2020),
+('RFT-4A55', 'Mercedes-Benz O-500MA', 80, 2024), ('KLY-8821', 'Comil Svelto', 45, 2019),
+('BHE-2024', 'Mascariello Roma', 40, 2022), ('JHG-7766', 'Neobus Mega', 45, 2021),
+('LPO-3322', 'Iveco Daily', 22, 2023), ('MWQ-1100', 'Agrale MA 17', 45, 2022);
+
+-- Dados: Motoristas
+INSERT INTO TabelaMotorista (nome, cnh, telefone, dataContratacao) VALUES 
+('Ricardo Nunes', '123456789', '31988887777', '2015-05-10'), ('Adriana Souza', '987654321', '31977776666', '2018-03-22'),
+('Marcos Paulo', '456123789', '31966665555', '2020-01-15'), ('Juliana Lima', '321654987', '31955554444', '2012-11-30'),
+('Roberto Alves', '741852963', '31944443333', '2021-06-12'), ('Fernanda Dias', '852963741', '31933332222', '2019-09-05'),
+('Carlos Magno', '369258147', '31922221111', '2022-02-28'), ('Sonia Vieira', '147258369', '31911110000', '2010-04-20'),
+('Tiago Silva', '258369147', '31900001111', '2023-12-01'), ('Eliane Rosa', '963852741', '31999887766', '2017-08-14');
+
+-- Dados: Linhas (Foco RMBH)
+INSERT INTO TabelaLinha (numeroLinha, itinerario, tarifa) VALUES 
+('510C', 'Terminal Justinópolis / BH (Direta)', 7.70), ('3500', 'Contagem / BH', 6.50),
+('411C', 'Terminal São Benedito / BH', 7.70), ('2104', 'Nova Gameleira / BH', 5.50),
+('50', 'Estação Pampulha / Centro', 5.00), ('63', 'Estação Venda Nova / Centro', 5.00),
+('1502', 'Vista Alegre / Guarani', 5.25), ('3055', 'Savassi / B.H. Shopping', 5.25),
+('5250', 'Estação Pampulha / Betânia', 5.00), ('4108', 'Pedro II / Mangabeiras', 5.25);
+
+-- Dados: Viagens
+INSERT INTO TabelaViagem (idOnibus, idMotorista, idLinha, horarioPartida, passageirosTransportados) VALUES 
+(1, 1, 1, '2026-04-27 06:30', 42), (2, 2, 2, '2026-04-27 07:15', 38),
+(3, 3, 3, '2026-04-27 08:00', 45), (4, 4, 4, '2026-04-27 09:30', 20),
+(5, 5, 5, '2026-04-27 10:45', 78), (6, 6, 6, '2026-04-27 12:00', 30),
+(7, 7, 7, '2026-04-27 14:20', 25), (8, 8, 8, '2026-04-27 16:50', 40),
+(9, 9, 9, '2026-04-27 18:10', 18), (10, 10, 10, '2026-04-27 19:30', 33);
